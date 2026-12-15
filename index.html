@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Safe Harbor — I'm Here For You</title>
+    
+    <!-- Google Fonts with graceful system fallbacks -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           1. DESIGN TOKENS & RESET (Zero External CSS Dependency)
+           ========================================================= */
+        :root {
+            --bg-cream: #FDFBF7;
+            --bg-blush: #F4E4E1;
+            --bg-blush-soft: #FAF0EE;
+            --bg-card: rgba(255, 255, 255, 0.86);
+            --accent-gold: #D4A373;
+            --accent-gold-dark: #B58250;
+            --accent-rose: #D98A8C;
+            --text-plum: #4A3531;
+            --text-plum-muted: #785D58;
+            --border-soft: rgba(212, 163, 115, 0.32);
+            --shadow-warm: 0 14px 40px -12px rgba(74, 53, 49, 0.12);
+            --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --radius-xl: 24px;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-cream);
+            color: var(--text-plum);
+            font-family: var(--font-sans);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(165deg, #FDFBF7 0%, #FAF0EE 52%, #F4E4E1 100%);
+            background-attachment: fixed;
+            line-height: 1.65;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Subtle warm paper dot texture */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(74, 53, 49, 0.045) 1px, transparent 0);
+            background-size: 24px 24px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* =========================================================
+           2. AMBIENT FLOATING ORBS & GENTLE ANIMATIONS
+           ========================================================= */
+        .ambient-layer {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(55px);
+            opacity: 0.55;
+            animation: floatOrb 12s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 300px;
+            height: 300px;
+            background: #F4E4E1;
+            top: -80px;
+            left: -70px;
+        }
+
+        .orb-2 {
+            width: 340px;
+            height: 340px;
+            background: rgba(212, 163, 115, 0.35);
+            top: 32%;
+            right: -110px;
+            animation-duration: 16s;
+            animation-direction: reverse;
+        }
+
+        .orb-3 {
+            width: 280px;
+            height: 280px;
+            background: #F8DCD7;
+            bottom: -60px;
+            left: 15%;
+            animation-duration: 14s;
+        }
+
+        .sparkle {
+            position: absolute;
+            color: var(--accent-gold);
+            opacity: 0.45;
+            animation: twinkle 4.5s ease-in-out infinite;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(18px, -22px) scale(1.06); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.25; transform: scale(0.9); }
+            50% { opacity: 0.75; transform: scale(1.15); }
+        }
+
+        @keyframes pulseLantern {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(217, 138, 140, 0.35); }
+            50% { transform: scale(1.05); box-shadow: 0 0 28px 8px rgba(212, 163, 115, 0.28); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes riseParticle {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.5) rotate(0deg);
+            }
+            15% {
+                opacity: 1;
+            }
+            85% {
+                opacity: 0.9;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-230px) translateX(var(--drift, 20px)) scale(1.2) rotate(var(--rot, 20deg));
+            }
+        }
+
+        .hug-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            font-size: 22px;
+            user-select: none;
+            animation: riseParticle var(--dur, 2.4s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* =========================================================
+           3. LAYOUT & HEADER
+           ========================================================= */
+        .top-bar {
+            position: relative;
+            z-index: 10;
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 20px 20px 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-plum-muted);
+            letter-spacing: 0.02em;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-gold);
+            box-shadow: 0 0 8px var(--accent-gold);
+        }
+
+        .btn-qr-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid var(--border-soft);
+            color: var(--text-plum);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(74, 53, 49, 0.06);
+            transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-qr-trigger:hover {
+            background: #FFFFFF;
+            box-shadow: 0 6px 18px rgba(74, 53, 49, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .btn-qr-trigger:active {
+            transform: scale(0.96);
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 16px 20px 72px;
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+        }
+
+        /* =========================================================
+           4. HERO SECTION & HEARTFELT LETTER
+           ========================================================= */
+        .hero {
+            text-align: center;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .lantern-emblem {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #FFFFFF, #F4E4E1 70%, #EBD0C8 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulseLantern 4s ease-in-out infinite;
+        }
+
+        .recipient-label {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--accent-gold-dark);
+            margin-bottom: 10px;
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 6vw, 3.05rem);
+            font-weight: 500;
+            line-height: 1.18;
+            color: var(--text-plum);
+            margin-bottom: 24px;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--accent-rose);
+        }
+
+        .letter-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: var(--shadow-warm);
+            border-radius: var(--radius-xl);
+            padding: 28px 26px;
+            text-align: left;
+            position: relative;
+        }
+
+        .letter-card p {
+            margin-bottom: 16px;
+        }
+
+        .letter-lead {
+            font-family: var(--font-serif);
+            font-size: 1.08rem;
+            color: var(--text-plum);
+            line-height: 1.72;
+        }
+
+        .letter-body {
+            font-size: 0.96rem;
+            color: var(--text-plum-muted);
+            line-height: 1.72;
+        }
+
+        .letter-footer {
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(212, 163, 115, 0.25);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 0.92rem;
+            color: var(--text-plum-muted);
+        }
+
+        /* =========================================================
+           5. VIRTUAL HUG & AFFIRMATION CARD
+           ========================================================= */
+        .hug-box {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(244, 228, 225, 0.65) 100%);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-xl);
+            padding: 26px 22px;
+            text-align: center;
+            box-shadow: 0 10px 30px -12px rgba(74, 53, 49, 0.08);
+            transition: transform 0.25s ease;
+        }
+
+        .hug-box.pulse-once {
+            transform: scale(1.018);
+        }
+
+        .eyebrow {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--accent-gold-dark);
+            margin-bottom: 10px;
+        }
+
+        .affirmation-quote {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-plum);
+            min-height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            padding: 0 8px;
+            transition: opacity 0.22s ease;
+        }
+
+        .hug-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 24px;
+            border-radius: 16px;
+            border: none;
+            background: var(--text-plum);
+            color: #FDFBF7;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 8px 20px -6px rgba(74, 53, 49, 0.4);
+            transition: transform 0.16s ease, background 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: #382623;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.95);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 20px;
+            border-radius: 16px;
+            border: 1px solid var(--border-soft);
+            background: #FFFFFF;
+            color: var(--text-plum);
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.16s ease, background 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-blush-soft);
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.96);
+        }
+
+        .hug-counter {
+            font-size: 12.5px;
+            color: var(--text-plum-muted);
+        }
+
+        /* =========================================================
+           6. INTERACTIVE "OPEN WHEN..." ENVELOPES
+           ========================================================= */
+        .section-heading {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .section-heading h2 {
+            font-family: var(--font-serif);
+            font-size: 1.75rem;
+            font-weight: 500;
+            color: var(--text-plum);
+            margin-bottom: 4px;
+        }
+
+        .section-heading p {
+            font-size: 0.9rem;
+            color: var(--text-plum-muted);
+        }
+
+        .envelopes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .envelope-card {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 6px 20px -10px rgba(74, 53, 49, 0.08);
+            transition: background 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .envelope-card:hover {
+            background: #FFFFFF;
+            box-shadow: 0 10px 26px -10px rgba(74, 53, 49, 0.13);
+        }
+
+        .envelope-header {
+            width: 100%;
+            padding: 18px 20px;
+            background: transparent;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            text-align: left;
+            cursor: pointer;
+            color: var(--text-plum);
+        }
+
+        .envelope-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .envelope-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--bg-blush-soft);
+            border: 1px solid rgba(217, 138, 140, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .envelope-tag {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-gold-dark);
+            margin-bottom: 2px;
+        }
+
+        .envelope-title {
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--text-plum);
+        }
+
+        .envelope-arrow {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg-cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.3s ease, background 0.2s ease;
+        }
+
+        .envelope-card.open .envelope-arrow {
+            transform: rotate(180deg);
+            background: var(--bg-blush);
+        }
+
+        .envelope-body-wrap {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .envelope-card.open .envelope-body-wrap {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+
+        .envelope-body-inner {
+            overflow: hidden;
+        }
+
+        .envelope-note {
+            margin: 0 20px 20px;
+            padding: 16px 18px;
+            border-radius: var(--radius-md);
+            background: var(--bg-cream);
+            border-left: 3px solid var(--accent-gold);
+            font-family: var(--font-serif);
+            font-size: 0.96rem;
+            line-height: 1.7;
+            color: var(--text-plum);
+        }
+
+        /* =========================================================
+           7. GROUNDING FOOTER
+           ========================================================= */
+        .page-footer {
+            text-align: center;
+            padding-top: 8px;
+        }
+
+        .breathe-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid var(--border-soft);
+            font-size: 13px;
+            color: var(--text-plum);
+            margin-bottom: 14px;
+        }
+
+        .breathe-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent-rose);
+            animation: breatheScale 6s ease-in-out infinite;
+        }
+
+        @keyframes breatheScale {
+            0%, 100% { transform: scale(0.8); opacity: 0.5; }
+            45% { transform: scale(1.45); opacity: 1; }
+        }
+
+        .footer-sub {
+            font-size: 12px;
+            color: var(--text-plum-muted);
+        }
+
+        /* =========================================================
+           8. CUSTOMIZE & QR MODAL
+           ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(45, 30, 27, 0.55);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 450px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--bg-cream);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            box-shadow: 0 24px 60px rgba(34, 21, 19, 0.28);
+            animation: fadeInUp 0.28s ease;
+        }
+
+        .modal-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .modal-top h3 {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            font-weight: 500;
+            color: var(--text-plum);
+        }
+
+        .modal-top p {
+            font-size: 12.5px;
+            color: var(--text-plum-muted);
+            margin-top: 2px;
+        }
+
+        .btn-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: var(--bg-blush);
+            color: var(--text-plum);
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-plum-muted);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(74, 53, 49, 0.18);
+            background: #FFFFFF;
+            font-family: var(--font-sans);
+            font-size: 14px;
+            color: var(--text-plum);
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-gold-dark);
+            box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.22);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 76px;
+        }
+
+        .helper-hint {
+            font-size: 11px;
+            color: var(--text-plum-muted);
+            margin-top: 5px;
+        }
+
+        .qr-preview-box {
+            margin: 18px 0;
+            padding: 18px;
+            background: #FFFFFF;
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #qr-canvas {
+            display: block;
+            border-radius: 8px;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .qr-caption {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 12.5px;
+            color: var(--text-plum-muted);
+        }
+
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .modal-actions button {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 13px;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            z-index: 200;
+            background: var(--text-plum);
+            color: #FDFBF7;
+            padding: 11px 20px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 10px 28px rgba(45, 30, 27, 0.28);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 480px) {
+            .letter-card { padding: 22px 18px; }
+            .modal-actions { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Warm Lighting & Gentle Sparkles -->
+    <div class="ambient-layer" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <span class="sparkle" style="top: 14%; left: 12%; font-size: 16px;">✦</span>
+        <span class="sparkle" style="top: 26%; right: 14%; font-size: 14px; animation-delay: 1.4s;">✦</span>
+        <span class="sparkle" style="bottom: 22%; left: 16%; font-size: 18px; animation-delay: 2.3s;">✦</span>
+        <span class="sparkle" style="top: 64%; right: 11%; font-size: 13px; animation-delay: 0.8s;">✦</span>
+    </div>
+
+    <!-- Top Header Bar -->
+    <header class="top-bar">
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            <span>A Safe Harbor</span>
+        </div>
+
+        <button type="button" id="open-modal-btn" class="btn-qr-trigger" aria-label="Personalize card and get QR code">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Personalize &amp; Get QR</span>
+        </button>
+    </header>
+
+    <!-- Main Interactive Sanctuary -->
+    <main class="container">
+
+        <!-- 1. Hero & Core Reassurance Letter -->
+        <section class="hero">
+            <div class="lantern-emblem" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="#D98A8C">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+
+            <p id="display-recipient" class="recipient-label">For Someone Special</p>
+
+            <h1 class="hero-title">
+                I’m here for you,<br>
+                <em>for anything.</em>
+            </h1>
+
+            <article class="letter-card">
+                <p id="display-message" class="letter-lead">
+                    If you scanned this little code today, take one slow, unhurried breath with me right now. Drop your shoulders away from your ears, unclench your jaw, and let yourself simply exist for a moment.
+                </p>
+                <p class="letter-body">
+                    You never have to carry everything all by yourself. Whether your mind feels crowded, your heart feels heavy, or you just want someone to sit quietly beside you without trying to fix everything—I am in your corner. Call me, text me, vent without filtering, or send a single dot. No matter the hour, no matter the reason, you are never a burden to me.
+                </p>
+                <div class="letter-footer">
+                    <span id="display-sender">— Always in your corner</span>
+                    <span>Take all the time you need</span>
+                </div>
+            </article>
+        </section>
+
+        <!-- 2. Virtual Hug & Uplifting Affirmations -->
+        <section id="hug-card" class="hug-box" aria-label="Virtual Hug and Affirmations">
+            <span class="eyebrow">A Gentle Reminder</span>
+            <p id="affirmation-text" class="affirmation-quote">
+                “You are allowed to rest without guilt, take up space, and ask for help.”
+            </p>
+
+            <div class="hug-actions">
+                <button type="button" id="send-hug-btn" class="btn-primary">
+                    <span>Send a Virtual Hug</span>
+                    <span aria-hidden="true">🤍</span>
+                </button>
+                <button type="button" id="next-quote-btn" class="btn-secondary">
+                    <span>Another Reminder</span>
+                </button>
+            </div>
+
+            <p id="hug-status" class="hug-counter">
+                Tap whenever you need a warm squeeze.
+            </p>
+        </section>
+
+        <!-- 3. Interactive "Open When..." Envelopes -->
+        <section aria-labelledby="open-when-heading">
+            <div class="section-heading">
+                <h2 id="open-when-heading">Open When…</h2>
+                <p>Tap an envelope below that matches how your heart feels right now.</p>
+            </div>
+
+            <div id="envelopes-container" class="envelopes-list"></div>
+        </section>
+
+        <!-- 4. Breathing Grounding Footer -->
+        <footer class="page-footer">
+            <div class="breathe-pill">
+                <span class="breathe-dot" aria-hidden="true"></span>
+                <span>Inhale 4s · Hold 4s · Exhale slowly 6s</span>
+            </div>
+            <p class="footer-sub">A pocket-sized reminder that you are deeply cared for.</p>
+        </footer>
+
+    </main>
+
+    <!-- 5. Personalize & Offline QR Code Modal -->
+    <div id="qr-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+        <div class="modal-card">
+            <div class="modal-top">
+                <div>
+                    <h3 id="modal-heading">Personalize &amp; Get QR</h3>
+                    <p>Customize this message and save a scannable QR card.</p>
+                </div>
+                <button type="button" id="close-modal-btn" class="btn-close" aria-label="Close modal">&times;</button>
+            </div>
+
+            <div class="form-group">
+                <label for="input-to">Recipient Name</label>
+                <input type="text" id="input-to" class="form-control" placeholder="e.g., Maya, Bestie, My Love">
+            </div>
+
+            <div class="form-group">
+                <label for="input-msg">Main Comfort Note</label>
+                <textarea id="input-msg" class="form-control" placeholder="Write a warm personal note..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="input-from">Signed By</label>
+                <input type="text" id="input-from" class="form-control" placeholder="e.g., Always in your corner, Sam">
+            </div>
+
+            <div class="form-group">
+                <label for="input-url">Hosted Website URL (for QR scan)</label>
+                <input type="text" id="input-url" class="form-control" placeholder="https://your-site.com">
+                <p class="helper-hint">When hosted online, your custom name &amp; note are automatically added to the QR link.</p>
+            </div>
+
+            <div class="qr-preview-box">
+                <canvas id="qr-canvas" width="200" height="200"></canvas>
+                <span class="qr-caption">“Scan whenever you need a warm reminder”</span>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" id="download-qr-btn" class="btn-primary">
+                    Download QR Card (PNG)
+                </button>
+                <button type="button" id="copy-link-btn" class="btn-secondary">
+                    Copy Link
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Non-blocking Toast Banner -->
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied!</div>
+
+    <script>
+        /* =====================================================================
+           COMPACT PURE-JAVASCRIPT QR CODE MATRIX ENCODER (Zero External CDN)
+           Supports Byte-mode UTF-8 URLs & text with Reed-Solomon Error Correction
+           ===================================================================== */
+        const MiniQR = (() => {
+            // Galois Field GF(256) lookup tables for Reed-Solomon ECC
+            const EXP = new Uint8Array(512);
+            const LOG = new Uint8Array(256);
+            let x = 1;
+            for (let i = 0; i < 255; i++) {
+                EXP[i] = x;
+                LOG[x] = i;
+                x <<= 1;
+                if (x & 0x100) x ^= 0x11d;
+            }
+            for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+            function gfMul(a, b) {
+                if (a === 0 || b === 0) return 0;
+                return EXP[LOG[a] + LOG[b]];
+            }
+
+            function rsGeneratorPoly(ecLen) {
+                let poly = [1];
+                for (let i = 0; i < ecLen; i++) {
+                    const next = new Array(poly.length + 1).fill(0);
+                    const factor = EXP[i];
+                    for (let j = 0; j < poly.length; j++) {
+                        next[j] ^= poly[j];
+                        next[j + 1] ^= gfMul(poly[j], factor);
+                    }
+                    poly = next;
+                }
+                return poly;
+            }
+
+            function rsComputeECC(data, ecLen) {
+                const gen = rsGeneratorPoly(ecLen);
+                const rem = new Uint8Array(ecLen);
+                for (let i = 0; i < data.length; i++) {
+                    const factor = data[i] ^ rem[0];
+                    rem.copyWithin(0, 1);
+                    rem[ecLen - 1] = 0;
+                    if (factor !== 0) {
+                        for (let j = 0; j < ecLen; j++) {
+                            rem[j] ^= gfMul(gen[j + 1], factor);
+                        }
+                    }
+                }
+                return rem;
+            }
+
+            // QR Versions 1..10 (Error Correction Level L: [totalCodewords, dataCodewords, ecPerBlock, numBlocks])
+            const VERSIONS = [
+                null,
+                [26, 19, 7, 1],     // V1 (21x21)
+                [44, 34, 10, 1],    // V2 (25x25)
+                [70, 55, 15, 1],    // V3 (29x29)
+                [100, 80, 20, 1],   // V4 (33x33)
+                [134, 108, 26, 1],  // V5 (37x37)
+                [172, 136, 18, 2],  // V6 (41x41)
+                [196, 156, 20, 2],  // V7 (45x45)
+                [242, 194, 24, 2],  // V8 (49x49)
+                [292, 232, 30, 2],  // V9 (53x53)
+                [346, 274, 18, 4]   // V10 (57x57)
+            ];
+
+            const ALIGN_PATTERNS = [
+                null, [], [6, 18], [6, 22], [6, 26], [6, 30],
+                [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]
+            ];
+
+            function encodeBytes(text) {
+                const utf8 = new TextEncoder().encode(text);
+                // Pick smallest version that fits Byte mode header + payload
+                let ver = 1;
+                while (ver <= 10) {
+                    const cap = VERSIONS[ver][1];
+                    const headerBytes = ver <= 9 ? 2 : 3;
+                    if (utf8.length + headerBytes <= cap) break;
+                    ver++;
+                }
+                if (ver > 10) {
+                    // Truncate gracefully if excessively long
+                    return encodeBytes(text.slice(0, 220));
+                }
+
+                const [totalCW, dataCW, ecPerBlock, numBlocks] = VERSIONS[ver];
+                const bits = [];
+                const pushBits = (val, len) => {
+                    for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+                };
+
+                // Byte mode indicator (0100) + character count
+                pushBits(0b0100, 4);
+                pushBits(utf8.length, ver <= 9 ? 8 : 16);
+                for (let b of utf8) pushBits(b, 8);
+
+                // Terminator & byte alignment
+                const maxBits = dataCW * 8;
+                pushBits(0, Math.min(4, maxBits - bits.length));
+                while (bits.length % 8 !== 0) bits.push(0);
+
+                // Pad bytes
+                const dataBytes = new Uint8Array(dataCW);
+                for (let i = 0; i < bits.length / 8; i++) {
+                    let byte = 0;
+                    for (let b = 0; b < 8; b++) byte = (byte << 1) | bits[i * 8 + b];
+                    dataBytes[i] = byte;
+                }
+                let padToggle = true;
+                for (let i = bits.length / 8; i < dataCW; i++) {
+                    dataBytes[i] = padToggle ? 0xec : 0x11;
+                    padToggle = !padToggle;
+                }
+
+                // Split into RS blocks & interleave
+                const shortBlockLen = Math.floor(dataCW / numBlocks);
+                const longBlocks = dataCW % numBlocks;
+                const blocks = [];
+                const ecBlocks = [];
+                let offset = 0;
+                for (let b = 0; b < numBlocks; b++) {
+                    const len = shortBlockLen + (b >= numBlocks - longBlocks ? 1 : 0);
+                    const slice = dataBytes.slice(offset, offset + len);
+                    offset += len;
+                    blocks.push(slice);
+                    ecBlocks.push(rsComputeECC(slice, ecPerBlock));
+                }
+
+                const finalCodewords = [];
+                const maxBlockLen = shortBlockLen + (longBlocks > 0 ? 1 : 0);
+                for (let i = 0; i < maxBlockLen; i++) {
+                    for (let b = 0; b < numBlocks; b++) {
+                        if (i < blocks[b].length) finalCodewords.push(blocks[b][i]);
+                    }
+                }
+                for (let i = 0; i < ecPerBlock; i++) {
+                    for (let b = 0; b < numBlocks; b++) {
+                        finalCodewords.push(ecBlocks[b][i]);
+                    }
+                }
+
+                return buildMatrix(ver, finalCodewords);
+            }
+
+            function buildMatrix(ver, codewords) {
+                const size = ver * 4 + 17;
+                // 0 = empty, 1 = light, 2 = dark, +4 = reserved function module
+                const grid = Array.from({ length: size }, () => new Uint8Array(size));
+
+                const setFunc = (r, c, dark) => {
+                    if (r >= 0 && r < size && c >= 0 && c < size) {
+                        grid[r][c] = (dark ? 2 : 1) | 4;
+                    }
+                };
+
+                // Finder patterns + separators
+                const drawFinder = (r0, c0) => {
+                    for (let r = -1; r <= 7; r++) {
+                        for (let c = -1; c <= 7; c++) {
+                            const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+                            const inBorder = r === 0 || r === 6 || c === 0 || c === 6;
+                            const inCore = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+                            setFunc(r0 + r, c0 + c, inOuter && (inBorder || inCore));
+                        }
+                    }
+                };
+                drawFinder(0, 0);
+                drawFinder(0, size - 7);
+                drawFinder(size - 7, 0);
+
+                // Alignment patterns
+                const centers = ALIGN_PATTERNS[ver];
+                for (let r of centers) {
+                    for (let c of centers) {
+                        if ((r === 6 && c === 6) || (r === 6 && c === size - 7) || (r === size - 7 && c === 6)) continue;
+                        for (let dr = -2; dr <= 2; dr++) {
+                            for (let dc = -2; dc <= 2; dc++) {
+                                const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+                                setFunc(r + dr, c + dc, dark);
+                            }
+                        }
+                    }
+                }
+
+                // Timing patterns
+                for (let i = 8; i < size - 8; i++) {
+                    if (!(grid[6][i] & 4)) setFunc(6, i, i % 2 === 0);
+                    if (!(grid[i][6] & 4)) setFunc(i, 6, i % 2 === 0);
+                }
+
+                // Reserve format info & dark module
+                setFunc(size - 8, 8, true);
+                for (let i = 0; i < 9; i++) {
+                    if (!(grid[8][i] & 4)) setFunc(8, i, false);
+                    if (!(grid[i][8] & 4)) setFunc(i, 8, false);
+                }
+                for (let i = 0; i < 8; i++) {
+                    if (!(grid[8][size - 1 - i] & 4)) setFunc(8, size - 1 - i, false);
+                    if (!(grid[size - 1 - i][8] & 4)) setFunc(size - 1 - i, 8, false);
+                }
+
+                // Version info for V7+
+                if (ver >= 7) {
+                    let vBits = ver << 12;
+                    let rem = vBits;
+                    for (let i = 5; i >= 0; i--) {
+                        if (rem & (1 << (i + 12))) rem ^= (0x1f25 << i);
+                    }
+                    vBits |= rem;
+                    for (let i = 0; i < 18; i++) {
+                        const dark = ((vBits >> i) & 1) === 1;
+                        const r = Math.floor(i / 3);
+                        const c = size - 11 + (i % 3);
+                        setFunc(r, c, dark);
+                        setFunc(c, r, dark);
+                    }
+                }
+
+                // Zig-zag data bit placement with Mask 0 ((r + c) % 2 === 0)
+                let bitIdx = 0;
+                const totalBits = codewords.length * 8;
+                let upward = true;
+
+                for (let col = size - 1; col >= 1; col -= 2) {
+                    if (col === 6) col--;
+                    for (let i = 0; i < size; i++) {
+                        const r = upward ? size - 1 - i : i;
+                        for (let dc = 0; dc < 2; dc++) {
+                            const c = col - dc;
+                            if (!(grid[r][c] & 4)) {
+                                let bit = 0;
+                                if (bitIdx < totalBits) {
+                                    bit = (codewords[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+                                    bitIdx++;
+                                }
+                                // Apply Mask Pattern 0
+                                if ((r + c) % 2 === 0) bit ^= 1;
+                                grid[r][c] = bit ? 2 : 1;
+                            }
+                        }
+                    }
+                    upward = !upward;
+                }
+
+                // Format bits for Error Correction L (01) + Mask 0 (000) -> 0x77c4
+                const formatBits = 0x77c4;
+                for (let i = 0; i < 15; i++) {
+                    const dark = ((formatBits >> i) & 1) === 1;
+                    // Horizontal
+                    if (i < 6) grid[8][i] = (dark ? 2 : 1) | 4;
+                    else if (i < 8) grid[8][i + 1] = (dark ? 2 : 1) | 4;
+                    else grid[8][size - 15 + i] = (dark ? 2 : 1) | 4;
+
+                    // Vertical
+                    if (i < 8) grid[size - 1 - i][8] = (dark ? 2 : 1) | 4;
+                    else if (i < 9) grid[15 - i][8] = (dark ? 2 : 1) | 4;
+                    else grid[14 - i][8] = (dark ? 2 : 1) | 4;
+                }
+
+                return grid.map(row => Array.from(row, cell => (cell & 2) !== 0));
+            }
+
+            function drawToCanvas(canvas, text, darkColor = '#4A3531', lightColor = '#FFFFFF') {
+                const matrix = encodeBytes(text);
+                const size = matrix.length;
+                const quietZone = 3;
+                const totalModules = size + quietZone * 2;
+                const scale = Math.max(4, Math.floor(200 / totalModules));
+                const pxSize = totalModules * scale;
+
+                canvas.width = pxSize;
+                canvas.height = pxSize;
+                const ctx = canvas.getContext('2d');
+
+                ctx.fillStyle = lightColor;
+                ctx.fillRect(0, 0, pxSize, pxSize);
+
+                ctx.fillStyle = darkColor;
+                for (let r = 0; r < size; r++) {
+                    for (let c = 0; c < size; c++) {
+                        if (matrix[r][c]) {
+                            ctx.fillRect((c + quietZone) * scale, (r + quietZone) * scale, scale, scale);
+                        }
+                    }
+                }
+            }
+
+            return { drawToCanvas };
+        })();
+
+        /* =====================================================================
+           MAIN INTERACTIVE APPLICATION LOGIC (Sandbox-Safe)
+           ===================================================================== */
+        document.addEventListener('DOMContentLoaded', () => {
+            const DEFAULT_STATE = {
+                to: '',
+                msg: 'If you scanned this little code today, take one slow, unhurried breath with me right now. Drop your shoulders away from your ears, unclench your jaw, and let yourself simply exist for a moment.',
+                from: 'Always in your corner'
+            };
+
+            const state = {
+                to: DEFAULT_STATE.to,
+                msg: DEFAULT_STATE.msg,
+                from: DEFAULT_STATE.from,
+                quoteIdx: 0,
+                hugs: 0
+            };
+
+            // Safely read query parameters without failing in sandboxed about:srcdoc iframes
+            try {
+                const search = window.location && window.location.search ? window.location.search : '';
+                if (search) {
+                    const params = new URLSearchParams(search);
+                    if (params.get('to')) state.to = params.get('to');
+                    if (params.get('msg')) state.msg = params.get('msg');
+                    if (params.get('from')) state.from = params.get('from');
+                }
+            } catch (e) {
+                // Ignore sandbox URL access restrictions
+            }
+
+            const affirmations = [
+                '“You are allowed to rest without guilt, take up space, and ask for help.”',
+                '“You don’t have to have everything figured out today. Just take the next gentle step.”',
+                '“Even on your quietest, hardest days, you are deeply loved and appreciated.”',
+                '“Nothing you are feeling right now is too much for me. Reach out anytime.”',
+                '“You have survived 100% of your hardest days. I’m right beside you for this one too.”',
+                '“You don’t have to pretend to be okay with me. Come exactly as you are.”'
+            ];
+
+            const envelopesData = [
+                {
+                    tag: 'Mood · Heavy Mind',
+                    title: 'Open when you’re feeling overwhelmed',
+                    icon: '🌿',
+                    note: 'Pause everything for just sixty seconds. You do not have to solve every problem, answer every message, or fix the whole week tonight. Pick just one tiny thing—drink a glass of water, sit down, or text me “hey”—and let the rest wait. I will gladly help you sort through the noise whenever you’re ready.'
+                },
+                {
+                    tag: 'Mood · Self-Doubt',
+                    title: 'Open when you need a reminder of your worth',
+                    icon: '✨',
+                    note: 'Look at how far you’ve come, even when nobody else saw the quiet battles you fought to get here. Your kindness, your resilience, and your presence make this world softer and brighter. You don’t have to earn rest or love—you are already enough, exactly as you are right now.'
+                },
+                {
+                    tag: 'Mood · Late Night',
+                    title: 'Open when you can’t sleep',
+                    icon: '🌙',
+                    note: 'The night can make worries feel twice as loud, so let’s turn the volume down together. Dim your screen after reading this, rest your head back, and remember that tomorrow doesn’t need to be solved at 2 AM. And if your mind still won’t quiet down, send me a message—I’ll be right there for you.'
+                },
+                {
+                    tag: 'Mood · Anytime',
+                    title: 'Open just because',
+                    icon: '🤍',
+                    note: 'No crisis required! I just wanted a quiet corner of the internet to exist solely to tell you how grateful I am for you. Whether you want to share good news, send a silly meme, grab a warm drink, or sit in comfortable silence—my door is always open to you.'
+                }
+            ];
+
+            // DOM Elements
+            const displayRecipient = document.getElementById('display-recipient');
+            const displayMessage = document.getElementById('display-message');
+            const displaySender = document.getElementById('display-sender');
+            const affirmationText = document.getElementById('affirmation-text');
+            const hugStatus = document.getElementById('hug-status');
+            const hugCard = document.getElementById('hug-card');
+            const sendHugBtn = document.getElementById('send-hug-btn');
+            const nextQuoteBtn = document.getElementById('next-quote-btn');
+            const envelopesContainer = document.getElementById('envelopes-container');
+
+            // Modal Elements
+            const qrModal = document.getElementById('qr-modal');
+            const openModalBtn = document.getElementById('open-modal-btn');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const inputTo = document.getElementById('input-to');
+            const inputMsg = document.getElementById('input-msg');
+            const inputFrom = document.getElementById('input-from');
+            const inputUrl = document.getElementById('input-url');
+            const qrCanvas = document.getElementById('qr-canvas');
+            const downloadQrBtn = document.getElementById('download-qr-btn');
+            const copyLinkBtn = document.getElementById('copy-link-btn');
+            const toastEl = document.getElementById('toast');
+
+            // Render Personalized Text
+            function updateDisplay() {
+                displayRecipient.textContent = state.to.trim()
+                    ? `For ${state.to.trim()}`
+                    : 'For Someone Special';
+                displayMessage.textContent = state.msg.trim() || DEFAULT_STATE.msg;
+                displaySender.textContent = state.from.trim()
+                    ? `— ${state.from.trim()}`
+                    : `— ${DEFAULT_STATE.from}`;
+            }
+            updateDisplay();
+
+            // Render "Open When..." Envelopes
+            envelopesData.forEach((item) => {
+                const card = document.createElement('div');
+                card.className = 'envelope-card';
+                card.innerHTML = `
+                    <button type="button" class="envelope-header" aria-expanded="false">
+                        <div class="envelope-left">
+                            <span class="envelope-icon" aria-hidden="true">${item.icon}</span>
+                            <div>
+                                <span class="envelope-tag">${item.tag}</span>
+                                <span class="envelope-title">${item.title}</span>
+                            </div>
+                        </div>
+                        <span class="envelope-arrow" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </span>
+                    </button>
+                    <div class="envelope-body-wrap">
+                        <div class="envelope-body-inner">
+                            <p class="envelope-note">${item.note}</p>
+                        </div>
+                    </div>
+                `;
+
+                const headerBtn = card.querySelector('.envelope-header');
+                headerBtn.addEventListener('click', () => {
+                    const willOpen = !card.classList.contains('open');
+                    // Close other open envelopes smoothly
+                    document.querySelectorAll('.envelope-card.open').forEach((other) => {
+                        if (other !== card) {
+                            other.classList.remove('open');
+                            other.querySelector('.envelope-header').setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                    card.classList.toggle('open', willOpen);
+                    headerBtn.setAttribute('aria-expanded', String(willOpen));
+                });
+
+                envelopesContainer.appendChild(card);
+            });
+
+            // Affirmation Cycling
+            function cycleQuote() {
+                state.quoteIdx = (state.quoteIdx + 1) % affirmations.length;
+                affirmationText.style.opacity = '0';
+                setTimeout(() => {
+                    affirmationText.textContent = affirmations[state.quoteIdx];
+                    affirmationText.style.opacity = '1';
+                }, 180);
+            }
+
+            // Virtual Hug Particle Burst
+            function spawnHearts(x, y) {
+                const emojis = ['🤍', '✨', '🌸', '💛', '🫂'];
+                for (let i = 0; i < 15; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'hug-particle';
+                    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+                    const offsetX = (Math.random() - 0.5) * 90;
+                    const offsetY = (Math.random() - 0.5) * 24;
+                    const drift = (Math.random() - 0.5) * 140;
+                    const rot = (Math.random() - 0.5) * 50;
+                    const dur = 1.9 + Math.random() * 1.1;
+
+                    el.style.left = `${x + offsetX}px`;
+                    el.style.top = `${y + offsetY}px`;
+                    el.style.setProperty('--drift', `${drift}px`);
+                    el.style.setProperty('--rot', `${rot}deg`);
+                    el.style.setProperty('--dur', `${dur}s`);
+
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), dur * 1000 + 100);
+                }
+            }
+
+            sendHugBtn.addEventListener('click', (e) => {
+                state.hugs += 1;
+                const rect = sendHugBtn.getBoundingClientRect();
+                const cx = e.clientX || rect.left + rect.width / 2;
+                const cy = e.clientY || rect.top;
+
+                spawnHearts(cx, cy);
+                cycleQuote();
+
+                hugCard.classList.add('pulse-once');
+                setTimeout(() => hugCard.classList.remove('pulse-once'), 260);
+
+                hugStatus.textContent = state.hugs === 1
+                    ? '1 warm hug sent · Sending all my warmth to you.'
+                    : `${state.hugs} warm hugs sent · You are so cared for.`;
+            });
+
+            nextQuoteBtn.addEventListener('click', cycleQuote);
+
+            // Toast Notification
+            let toastTimer = null;
+            function showToast(message) {
+                toastEl.textContent = message;
+                toastEl.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+            }
+
+            // Build Shareable URL Safely
+            function getShareableLink() {
+                const rawBase = inputUrl.value.trim();
+                if (!rawBase) {
+                    return "I'm here for you, for anything.";
+                }
+                try {
+                    if (rawBase.startsWith('http://') || rawBase.startsWith('https://')) {
+                        const urlObj = new URL(rawBase);
+                        if (state.to.trim()) urlObj.searchParams.set('to', state.to.trim());
+                        else urlObj.searchParams.delete('to');
+
+                        if (state.msg.trim() && state.msg.trim() !== DEFAULT_STATE.msg) {
+                            urlObj.searchParams.set('msg', state.msg.trim());
+                        } else {
+                            urlObj.searchParams.delete('msg');
+                        }
+
+                        if (state.from.trim() && state.from.trim() !== DEFAULT_STATE.from) {
+                            urlObj.searchParams.set('from', state.from.trim());
+                        } else {
+                            urlObj.searchParams.delete('from');
+                        }
+                        return urlObj.toString();
+                    }
+                } catch (e) {
+                    // Fallback to plain text/URL string
+                }
+                return rawBase;
+            }
+
+            function refreshQRAndSync() {
+                state.to = inputTo.value;
+                state.msg = inputMsg.value.trim() || DEFAULT_STATE.msg;
+                state.from = inputFrom.value;
+
+                updateDisplay();
+
+                const link = getShareableLink();
+                try {
+                    if (window.history && window.history.replaceState && window.location.protocol.startsWith('http')) {
+                        window.history.replaceState(null, '', link);
+                    }
+                } catch (e) {
+                    // Safely ignore in sandboxed iframes
+                }
+
+                MiniQR.drawToCanvas(qrCanvas, link);
+            }
+
+            // Open / Close Modal
+            openModalBtn.addEventListener('click', () => {
+                inputTo.value = state.to;
+                inputMsg.value = state.msg;
+                inputFrom.value = state.from;
+
+                let defaultBase = 'https://a-safe-harbor.example.com';
+                try {
+                    if (window.location && window.location.href && window.location.href.startsWith('http')) {
+                        defaultBase = window.location.href.split('?')[0];
+                    }
+                } catch (e) {}
+
+                if (!inputUrl.value) {
+                    inputUrl.value = defaultBase;
+                }
+
+                qrModal.classList.add('active');
+                refreshQRAndSync();
+            });
+
+            function closeModal() {
+                qrModal.classList.remove('active');
+            }
+
+            closeModalBtn.addEventListener('click', closeModal);
+            qrModal.addEventListener('click', (e) => {
+                if (e.target === qrModal) closeModal();
+            });
+
+            [inputTo, inputMsg, inputFrom, inputUrl].forEach((el) => {
+                el.addEventListener('input', refreshQRAndSync);
+            });
+
+            // Download QR Card PNG
+            downloadQrBtn.addEventListener('click', () => {
+                try {
+                    const outCanvas = document.createElement('canvas');
+                    outCanvas.width = 400;
+                    outCanvas.height = 480;
+                    const ctx = outCanvas.getContext('2d');
+
+                    // Warm Cream Background
+                    ctx.fillStyle = '#FDFBF7';
+                    ctx.fillRect(0, 0, 400, 480);
+
+                    // Blush Border Frame
+                    ctx.strokeStyle = '#D4A373';
+                    ctx.lineWidth = 4;
+                    ctx.strokeRect(18, 18, 364, 444);
+
+                    // White QR Backing
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(90, 56, 220, 220);
+
+                    // Draw QR Matrix
+                    ctx.drawImage(qrCanvas, 100, 66, 200, 200);
+
+                    // Caption Typography
+                    ctx.fillStyle = '#4A3531';
+                    ctx.font = 'italic 20px Georgia, serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText("I'm here for you, for anything.", 200, 336);
+
+                    ctx.fillStyle = '#785D58';
+                    ctx.font = '13px sans-serif';
+                    ctx.fillText('Scan whenever you need a warm reminder', 200, 370);
+
+                    if (state.to.trim()) {
+                        ctx.fillStyle = '#B58250';
+                        ctx.font = '600 13px sans-serif';
+                        ctx.fillText(`For ${state.to.trim()}`, 200, 405);
+                    }
+
+                    const dataUrl = outCanvas.toDataURL('image/png');
+                    const a = document.createElement('a');
+                    a.href = dataUrl;
+                    a.download = 'a-safe-harbor-qr.png';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    showToast('QR Card downloaded!');
+                } catch (err) {
+                    showToast('Unable to download image in this preview.');
+                }
+            });
+
+            // Copy Share Link (Iframe-Safe Fallback)
+            copyLinkBtn.addEventListener('click', () => {
+                const textToCopy = getShareableLink();
+                const ta = document.createElement('textarea');
+                ta.value = textToCopy;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Share link copied to clipboard!');
+                } catch (e) {
+                    showToast('Link ready to copy from the input box!');
+                }
+                document.body.removeChild(ta);
+            });
+        });
+    </script>
+</body>
+</html>
